@@ -144,8 +144,22 @@ export const chartTags = [
     "customLevel": "11.9",
     "type": "balanced",
     "isKojinsa": false,
-    "region": "jp",
+    "region": "cn",
     "order": 5,
+    "tag": null
+  },
+  {
+    "id": 411,
+    "title": "THRERROR",
+    "jacketTitle": "THRERROR",
+    "difficulty": "EXT",
+    "version": 1,
+    "officialLevel": "10.9",
+    "customLevel": "11.9",
+    "type": "balanced",
+    "isKojinsa": false,
+    "region": "cn_only",
+    "order": 6,
     "tag": null
   },
   {
@@ -159,7 +173,7 @@ export const chartTags = [
     "type": "technique",
     "isKojinsa": false,
     "region": "jp",
-    "order": 6,
+    "order": 7,
     "tag": null
   },
   {
@@ -466,7 +480,7 @@ export const chartTags = [
     "customLevel": "11.7",
     "type": "balanced",
     "isKojinsa": false,
-    "region": "jp",
+    "region": "cn",
     "order": 14,
     "tag": null
   },
@@ -2468,7 +2482,7 @@ export const chartTags = [
     "customLevel": "11.2",
     "type": "balanced",
     "isKojinsa": false,
-    "region": "jp",
+    "region": "cn",
     "order": 25,
     "tag": null
   },
@@ -3658,7 +3672,7 @@ export const chartTags = [
     "customLevel": "10.9",
     "type": "balanced",
     "isKojinsa": false,
-    "region": "jp",
+    "region": "cn",
     "order": 13,
     "tag": null
   },
@@ -4013,6 +4027,20 @@ export const chartTags = [
     "tag": null
   },
   {
+    "id": 431,
+    "title": "THRERROR",
+    "jacketTitle": "THRERROR",
+    "difficulty": "ADV",
+    "version": 1,
+    "officialLevel": "10.2",
+    "customLevel": "10.8",
+    "type": "stamina",
+    "isKojinsa": false,
+    "region": "cn_only",
+    "order": 3,
+    "tag": null
+  },
+  {
     "id": 279,
     "title": "€omet popcorn",
     "jacketTitle": "€omet popcorn",
@@ -4023,7 +4051,7 @@ export const chartTags = [
     "type": "stamina",
     "isKojinsa": false,
     "region": "jp",
-    "order": 3,
+    "order": 4,
     "tag": null
   },
   {
@@ -4037,7 +4065,7 @@ export const chartTags = [
     "type": "balanced",
     "isKojinsa": false,
     "region": "jp",
-    "order": 4,
+    "order": 5,
     "tag": null
   },
   {
@@ -4051,7 +4079,7 @@ export const chartTags = [
     "type": "balanced",
     "isKojinsa": false,
     "region": "cn",
-    "order": 5,
+    "order": 6,
     "tag": null
   },
   {
@@ -4065,7 +4093,7 @@ export const chartTags = [
     "type": "balanced",
     "isKojinsa": false,
     "region": "cn",
-    "order": 6,
+    "order": 7,
     "tag": null
   },
   {
@@ -4079,7 +4107,7 @@ export const chartTags = [
     "type": "balanced",
     "isKojinsa": false,
     "region": "jp",
-    "order": 7,
+    "order": 8,
     "tag": null
   },
   {
@@ -4093,7 +4121,7 @@ export const chartTags = [
     "type": "balanced",
     "isKojinsa": false,
     "region": "jp",
-    "order": 8,
+    "order": 9,
     "tag": null
   },
   {
@@ -4107,7 +4135,7 @@ export const chartTags = [
     "type": "balanced",
     "isKojinsa": false,
     "region": "jp",
-    "order": 9,
+    "order": 10,
     "tag": null
   },
   {
@@ -4121,7 +4149,7 @@ export const chartTags = [
     "type": "balanced",
     "isKojinsa": false,
     "region": "jp",
-    "order": 10,
+    "order": 11,
     "tag": null
   },
   {
@@ -4135,7 +4163,7 @@ export const chartTags = [
     "type": "balanced",
     "isKojinsa": false,
     "region": "jp",
-    "order": 11,
+    "order": 12,
     "tag": null
   },
   {
@@ -4149,7 +4177,7 @@ export const chartTags = [
     "type": "balanced",
     "isKojinsa": false,
     "region": "cn",
-    "order": 12,
+    "order": 13,
     "tag": null
   },
   {
@@ -4163,7 +4191,7 @@ export const chartTags = [
     "type": "balanced",
     "isKojinsa": false,
     "region": "cn",
-    "order": 13,
+    "order": 14,
     "tag": null
   },
   {
@@ -4177,7 +4205,7 @@ export const chartTags = [
     "type": "balanced",
     "isKojinsa": false,
     "region": "cn",
-    "order": 14,
+    "order": 15,
     "tag": null
   },
   {
@@ -4191,7 +4219,7 @@ export const chartTags = [
     "type": "balanced",
     "isKojinsa": false,
     "region": "jp",
-    "order": 15,
+    "order": 16,
     "tag": null
   },
   {
@@ -4205,7 +4233,7 @@ export const chartTags = [
     "type": "balanced",
     "isKojinsa": false,
     "region": "cn",
-    "order": 16,
+    "order": 17,
     "tag": null
   },
   {
@@ -4219,7 +4247,7 @@ export const chartTags = [
     "type": "balanced",
     "isKojinsa": false,
     "region": "cn",
-    "order": 17,
+    "order": 18,
     "tag": null
   },
   {
@@ -4233,7 +4261,7 @@ export const chartTags = [
     "type": "balanced",
     "isKojinsa": false,
     "region": "cn",
-    "order": 18,
+    "order": 19,
     "tag": null
   },
   {
@@ -4247,7 +4275,7 @@ export const chartTags = [
     "type": "balanced",
     "isKojinsa": false,
     "region": "jp",
-    "order": 19,
+    "order": 20,
     "tag": null
   },
   {
@@ -4261,7 +4289,7 @@ export const chartTags = [
     "type": "balanced",
     "isKojinsa": false,
     "region": "cn",
-    "order": 20,
+    "order": 21,
     "tag": null
   },
   {
@@ -4275,7 +4303,7 @@ export const chartTags = [
     "type": "balanced",
     "isKojinsa": false,
     "region": "jp",
-    "order": 21,
+    "order": 22,
     "tag": null
   },
   {
@@ -4289,7 +4317,7 @@ export const chartTags = [
     "type": "balanced",
     "isKojinsa": false,
     "region": "jp",
-    "order": 22,
+    "order": 23,
     "tag": null
   },
   {
@@ -4303,7 +4331,7 @@ export const chartTags = [
     "type": "balanced",
     "isKojinsa": false,
     "region": "cn",
-    "order": 23,
+    "order": 24,
     "tag": null
   },
   {
@@ -4317,7 +4345,7 @@ export const chartTags = [
     "type": "balanced",
     "isKojinsa": false,
     "region": "jp",
-    "order": 24,
+    "order": 25,
     "tag": null
   },
   {
@@ -4331,7 +4359,7 @@ export const chartTags = [
     "type": "technique",
     "isKojinsa": false,
     "region": "jp",
-    "order": 25,
+    "order": 26,
     "tag": null
   },
   {
@@ -4345,7 +4373,7 @@ export const chartTags = [
     "type": "technique",
     "isKojinsa": false,
     "region": "cn",
-    "order": 26,
+    "order": 27,
     "tag": null
   },
   {
@@ -4904,7 +4932,7 @@ export const chartTags = [
     "customLevel": "10.6",
     "type": "balanced",
     "isKojinsa": false,
-    "region": "jp",
+    "region": "cn",
     "order": 12,
     "tag": null
   },
@@ -5749,20 +5777,6 @@ export const chartTags = [
     "tag": null
   },
   {
-    "id": 411,
-    "title": "THRERROR",
-    "jacketTitle": "THRERROR",
-    "difficulty": "EXT",
-    "version": 1,
-    "officialLevel": "10.9",
-    "customLevel": "未定",
-    "type": null,
-    "isKojinsa": false,
-    "region": "cn_only",
-    "order": 1,
-    "tag": null
-  },
-  {
     "id": 412,
     "title": "FUTURE is Dead",
     "jacketTitle": "FUTURE is Dead",
@@ -5773,7 +5787,7 @@ export const chartTags = [
     "type": null,
     "isKojinsa": false,
     "region": "cn_only",
-    "order": 2,
+    "order": 1,
     "tag": null
   },
   {
@@ -5787,7 +5801,7 @@ export const chartTags = [
     "type": null,
     "isKojinsa": false,
     "region": "cn_only",
-    "order": 3,
+    "order": 2,
     "tag": null
   },
   {
@@ -5801,7 +5815,7 @@ export const chartTags = [
     "type": null,
     "isKojinsa": false,
     "region": "cn_only",
-    "order": 4,
+    "order": 3,
     "tag": null
   },
   {
@@ -5815,7 +5829,7 @@ export const chartTags = [
     "type": null,
     "isKojinsa": false,
     "region": "cn_only",
-    "order": 5,
+    "order": 4,
     "tag": null
   },
   {
@@ -5829,13 +5843,27 @@ export const chartTags = [
     "type": null,
     "isKojinsa": false,
     "region": "cn_only",
-    "order": 6,
+    "order": 5,
     "tag": null
   },
   {
     "id": 417,
     "title": "Remnath -jubeat Edit-",
     "jacketTitle": "Remnath -jubeat Edit-",
+    "difficulty": "EXT",
+    "version": 1,
+    "officialLevel": "10.5",
+    "customLevel": "未定",
+    "type": null,
+    "isKojinsa": false,
+    "region": "cn_only",
+    "order": 6,
+    "tag": null
+  },
+  {
+    "id": 434,
+    "title": "SUPERBALL",
+    "jacketTitle": "SUPERBALL",
     "difficulty": "EXT",
     "version": 1,
     "officialLevel": "10.5",
@@ -5987,10 +6015,10 @@ export const chartTags = [
     "tag": null
   },
   {
-    "id": 431,
-    "title": "THRERROR",
-    "jacketTitle": "THRERROR",
-    "difficulty": "ADV",
+    "id": 432,
+    "title": "Μοῦσα",
+    "jacketTitle": "Μοῦσα",
+    "difficulty": "EXT",
     "version": 1,
     "officialLevel": "10.2",
     "customLevel": "未定",
@@ -6015,6 +6043,20 @@ export const chartTags = [
     "tag": null
   },
   {
+    "id": 433,
+    "title": "Mirror Break",
+    "jacketTitle": "Mirror Break",
+    "difficulty": "EXT",
+    "version": 1,
+    "officialLevel": "10.1",
+    "customLevel": "未定",
+    "type": null,
+    "isKojinsa": false,
+    "region": "cn_only",
+    "order": 20,
+    "tag": null
+  },
+  {
     "id": 429,
     "title": "Road Hitta (Feat.符白牙)",
     "jacketTitle": "Road Hitta (Feat.符白牙)",
@@ -6025,7 +6067,7 @@ export const chartTags = [
     "type": null,
     "isKojinsa": false,
     "region": "cn_only",
-    "order": 20,
+    "order": 21,
     "tag": null
   },
   {
@@ -6039,7 +6081,7 @@ export const chartTags = [
     "type": null,
     "isKojinsa": false,
     "region": "cn_only",
-    "order": 21,
+    "order": 22,
     "tag": null
   }
 ];

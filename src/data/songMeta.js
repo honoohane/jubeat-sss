@@ -1,6 +1,6 @@
 // Jubeat 全曲元数据
 // 来源: atwiki (pages/2334, 2333) + 现有 songMeta.js (version) + 国服特供曲 (手工)
-// 总计: 1173 首歌
+// 总计: 1176 首歌
 // 字段: title, normalizedTitle, artist, bpm, version, bscLevel/advLevel/extLevel, bscNotes/advNotes/extNotes
 
 export const songMeta = [
@@ -15036,14 +15036,14 @@ export const songMeta = [
     "title": "Road Hitta (Feat.符白牙)",
     "normalizedTitle": "Road Hitta (Feat.符白牙)",
     "artist": "ZAWA",
-    "bpm": "",
+    "bpm": "180",
     "version": "jubeat 音乐魔方",
     "bscLevel": "3",
     "advLevel": "8",
     "extLevel": "10.0",
     "bscNotes": null,
     "advNotes": null,
-    "extNotes": null
+    "extNotes": 898
   },
   {
     "title": "Vania Mania",
@@ -15252,5 +15252,44 @@ export const songMeta = [
     "bscNotes": null,
     "advNotes": 977,
     "extNotes": 1097
+  },
+  {
+    "title": "Μοῦσα",
+    "normalizedTitle": "Μοῦσα",
+    "artist": "ushiee",
+    "bpm": "200",
+    "version": "jubeat 音乐魔方",
+    "bscLevel": "",
+    "advLevel": "",
+    "extLevel": "10.2",
+    "bscNotes": null,
+    "advNotes": null,
+    "extNotes": 938
+  },
+  {
+    "title": "Mirror Break",
+    "normalizedTitle": "Mirror Break",
+    "artist": "GENESA MUSIC \"Florist\"",
+    "bpm": "180",
+    "version": "jubeat 音乐魔方",
+    "bscLevel": "",
+    "advLevel": "",
+    "extLevel": "10.1",
+    "bscNotes": null,
+    "advNotes": null,
+    "extNotes": 793
+  },
+  {
+    "title": "SUPERBALL",
+    "normalizedTitle": "SUPERBALL",
+    "artist": "Yooh",
+    "bpm": "165",
+    "version": "jubeat 音乐魔方",
+    "bscLevel": "",
+    "advLevel": "",
+    "extLevel": "10.5",
+    "bscNotes": null,
+    "advNotes": null,
+    "extNotes": 882
   }
 ]

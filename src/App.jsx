@@ -552,7 +552,7 @@ function App() {
         <div className="container-header">
           <img src="/icon.png" alt="JUBEAT" className="title-icon" />
           <div className="title-text">LV.10 SSS难易度表</div>
-          <div className="title-version">ver. 20261022</div>
+          <div className="title-version">ver. 20261120</div>
         </div>
         <div className="region-bar">
           <label className={`region-radio ${selectedRegion === 'JP' ? 'checked' : ''}`}>

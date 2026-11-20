@@ -35,7 +35,7 @@ CN_ONLY_SONGS = [
     ('PUPA', 'モリモリあつし', '202', '4', '8', '10.5', 880),
     ('RE!NCARN4T10N', 'xi', '186', '6', '9.1', '10.4', 976),
     ('Celestial Axis', 'C1-02, Issues_Fan, 萝卜Liqi, Yorken', '154', '5', '8', '10.4', 750),
-    ('Road Hitta (Feat.符白牙)', 'ZAWA', '', '3', '8', '10.0', None),
+    ('Road Hitta (Feat.符白牙)', 'ZAWA', '180', '3', '8', '10.0', 898),
     ('Vania Mania', 'MYUKKE.', '135', '3', '7', '10.3', 845),
     ('逆影 〜The Reversed Phantom〜', 'GENESA MUSIC "L\'avant"', '190', '5', '9.2', '10.6', 834),
     ('Crystal Awakening', 'GENESA MUSIC "DynaSiren"', '187', '4', '7', '10.4', 939),
@@ -52,6 +52,9 @@ CN_ONLY_SONGS = [
     ('Echoes of Sunfall', 'nora2r', '160', '4', '8', '10.2', 842),
     ('アクマデ ~A Devil After All~', 'MYUKKE.', '155', '4', '7', '10.3', 1000),
     ('THRERROR', '打打だいず', '206', '', '10.2', '10.9', 1097, 977),
+    ('Μοῦσα', 'ushiee', '200', '', '', '10.2', 938),
+    ('Mirror Break', 'GENESA MUSIC "Florist"', '180', '', '', '10.1', 793),
+    ('SUPERBALL', 'Yooh', '165', '', '', '10.5', 882),
 ]
 
 # 每张表前 9 列固定为: 曲名, アーティスト, BPM, 難易度 BSC/ADV/EXT, ノート数 BSC/ADV/EXT
