@@ -1,3 +1,4 @@
+import RandomSongs from './RandomSongs'
 import RadarFilter from './RadarFilter'
 import { noMinimums, matchesRadar } from './radarRanges'
 import UpdateNotice from './UpdateNotice'
@@ -345,6 +346,9 @@ function App() {
   const [selectedVersions, setSelectedVersions] = useState([...ALL_VERSIONS])
   const [versionDropdownOpen, setVersionDropdownOpen] = useState(false)
   const radarButton = useRef(null)
+  const randomButton = useRef(null)
+  const [randomOpen, setRandomOpen] = useState(false)
+  const [drawSize, setDrawSize] = useState(10)
   const [radarOpen, setRadarOpen] = useState(false)
   const [minimums, setMinimums] = useState(noMinimums)
   const radarCount = minimums.filter(Boolean).length
@@ -824,6 +828,15 @@ function App() {
             雷达筛选<span className="rf-count">{radarCount || null}</span>
             <span className="dropdown-arrow">{radarOpen ? '▲' : '▼'}</span>
           </button>
+          <button ref={randomButton} className="rf-toggle random-toggle" aria-haspopup="dialog"
+            aria-expanded={randomOpen} onClick={() => setRandomOpen(open => !open)}>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M3 5h2c6 0 8 14 14 14h2m-3-3 3 3-3 3M3 19h2c2 0 3-1 5-4m4-6c2-3 3-4 5-4h2m-3-3 3 3-3 3"/>
+            </svg>
+            随机选歌<span className="dropdown-arrow">{randomOpen ? '▲' : '▼'}</span>
+          </button>
+          {randomOpen && <RandomSongs anchor={randomButton} setOpen={setRandomOpen}
+            levels={ALL_LEVELS} songs={displaySongs} jacket={getJacketUrl} size={drawSize} setSize={setDrawSize} />}
           {radarOpen && <RadarFilter anchor={radarButton} setOpen={setRadarOpen}
             minimums={minimums} onChange={setMinimums} count={filteredSongs.length} />}
         </div>

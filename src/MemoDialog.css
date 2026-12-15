@@ -77,8 +77,8 @@ body:has(.memo[open]) { overflow: hidden; }
   display: flex;
   gap: 10px;
   align-items: flex-start;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 112px;
+  /* Keep actual row heights stable during scrollbar drags. */
+  contain: layout style;
 }
 .memo-bar h3 { color: #4365ab; font: bold 13px/24px monospace; }
 .memo-bar > div { display: flex; flex-wrap: wrap; gap: 12px; min-width: 0; }

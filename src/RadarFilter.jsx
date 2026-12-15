@@ -12,12 +12,7 @@ function point(value, axis) {
 }
 const labels = [[50,'24px'],[90,'31%'],[90,'69%'],[50,'calc(100% - 24px)'],[10,'69%'],[10,'31%']]
 
-export default function RadarFilter({ anchor, setOpen, minimums, onChange, count }) {
-  const panel = useRef(null)
-  const drag = useRef(null)
-  const [active, setActive] = useState(null)
-  const [empty, setEmpty] = useState(null)
-
+export function useFilterPopup(anchor, setOpen, panel) {
   useLayoutEffect(() => {
     const button = anchor.current
     const popup = panel.current
@@ -44,6 +39,8 @@ export default function RadarFilter({ anchor, setOpen, minimums, onChange, count
       }
     }
     position()
+    const observer = new ResizeObserver(position)
+    observer.observe(popup)
     popup.focus({ preventScroll: true })
     document.addEventListener('pointerdown', dismiss)
     document.addEventListener('focusin', dismiss)
@@ -51,6 +48,7 @@ export default function RadarFilter({ anchor, setOpen, minimums, onChange, count
     window.addEventListener('resize', position)
     window.addEventListener('scroll', position)
     return () => {
+      observer.disconnect()
       document.removeEventListener('pointerdown', dismiss)
       document.removeEventListener('focusin', dismiss)
       document.removeEventListener('keydown', escape)
@@ -58,6 +56,15 @@ export default function RadarFilter({ anchor, setOpen, minimums, onChange, count
       window.removeEventListener('scroll', position)
     }
   }, [anchor, setOpen])
+}
+
+export default function RadarFilter({ anchor, setOpen, minimums, onChange, count }) {
+  const panel = useRef(null)
+  const drag = useRef(null)
+  const [active, setActive] = useState(null)
+  const [empty, setEmpty] = useState(null)
+
+  useFilterPopup(anchor, setOpen, panel)
 
   function change(axis, value) {
     const next = Math.max(0, Math.min(max, Math.round(value)))
