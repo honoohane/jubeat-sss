@@ -12,10 +12,15 @@ const updates = [
     icon: <><path d="M12 2 21 7v10l-9 5-9-5V7Z"/><path d="m12 5 6 4-2 5-4 5-6-4 3-6Z" fill="currentColor" fillOpacity=".25"/></>
   },
   {
-    title: '点击查看数字谱',
-    detail: '电脑上点击封面，手机上点封面或曲名，再选「查看数字谱」。',
+    title: '新增数字谱查看功能',
+    detail: '点击封面即可查看数字谱。',
     icon: <>{Array.from({ length: 16 }, (_, i) => <rect key={i} x={2.5+i%4*5} y={2.5+Math.floor(i/4)*5}
       width="3.5" height="3.5" rx=".7" stroke="none" fill="currentColor" opacity={[2,5,6,8,11,13].includes(i) ? 1 : .25}/>)}</>
+  },
+  {
+    title: '新增随机选歌',
+    detail: '从当前筛选结果中随机抽取 1～10 首歌。',
+    icon: <path d="M3 5h2c6 0 8 14 14 14h2m-3-3 3 3-3 3M3 19h2c2 0 3-1 5-4m4-6c2-3 3-4 5-4h2m-3-3 3 3-3 3"/>
   },
   {
     title: `音乐魔方曲库更新至 ${version} 版本`,
