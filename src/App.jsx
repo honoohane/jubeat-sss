@@ -36,6 +36,7 @@ const ALL_VERSIONS = [
   'jubeat festo',
   'jubeat Ave.',
   'jubeat beyond the Ave.',
+  "jubeat U'nit",
 ]
 
 // 国行特供版本
