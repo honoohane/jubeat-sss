@@ -2,7 +2,7 @@ import NotesRadar from './NotesRadar'
 import radarValues from './data/notesRadar.json'
 import { createPortal } from 'react-dom'
 import MemoDialog from './MemoDialog'
-import { useState, useMemo, useRef, useEffect, useLayoutEffect } from 'react'
+import { createContext, useContext, useState, useMemo, useRef, useEffect, useLayoutEffect } from 'react'
 import './App.css'
 import { chartTags } from './data/chartTags'
 import { songMeta } from './data/songMeta'
@@ -163,6 +163,9 @@ const shiftLevel = (level, delta) => {
   return ALL_LEVELS.includes(shifted) ? shifted : level
 }
 
+const tapQuery = window.matchMedia('(max-width: 600px), (hover: none)')
+const TapMode = createContext(false)
+
 function SongInfo({ song }) {
   const meta = titleToMeta[song.title]
   const notes = getSongNotes(song.title, song.difficulty)
@@ -171,8 +174,10 @@ function SongInfo({ song }) {
       <img src={getJacketUrl(song)} alt={song.title} />
     </div>
     <div className="tooltip-info">
-      <div className="tooltip-title">{song.title}</div>
-      <div className="tooltip-artist">{meta?.artist || 'Unknown'}</div>
+      <div className="tooltip-heading">
+        <div className="tooltip-title">{song.title}</div>
+        <div className="tooltip-artist">{meta?.artist || 'Unknown'}</div>
+      </div>
       <div className="tooltip-row">
         <span className="tooltip-label">BPM</span>
         <span className="tooltip-value">{meta?.bpm || '-'}</span>
@@ -197,11 +202,26 @@ function SongInfo({ song }) {
 const SongCard = ({ song }) => {
   const meta = titleToMeta[song.title]
   const notes = getSongNotes(song.title, song.difficulty)
+  const tapMode = useContext(TapMode)
   const [preview, setPreview] = useState(null)
   const [showMemo, setShowMemo] = useState(false)
   const cardRef = useRef(null)
   const tipRef = useRef(null)
   const radar = radarValues[song.difficulty + ':' + song.title]
+
+  function openMemo() {
+    setPreview(null)
+    setShowMemo(true)
+  }
+  function handleSongClick(event, isCover) {
+    if (tapMode || event.nativeEvent.pointerType === 'touch') {
+      setPreview(current => current === 'touch' ? null : 'touch')
+    } else if (isCover) {
+      openMemo()
+    } else {
+      setPreview(current => current === 'pinned' ? null : 'pinned')
+    }
+  }
 
   useLayoutEffect(() => {
     if (!preview) return
@@ -218,11 +238,11 @@ const SongCard = ({ song }) => {
       tip.style.setProperty('--arrow', (center - left) + 'px')
     }
     function dismiss(event) {
-      if (!cardRef.current?.contains(event.target)) setPreview(null)
+      if (!cardRef.current?.contains(event.target) && !tip.contains(event.target)) setPreview(null)
     }
     position()
     window.addEventListener('resize', position)
-    const onScroll = preview === 'pinned' ? () => setPreview(null) : position
+    const onScroll = preview === 'hover' ? position : () => setPreview(null)
     window.addEventListener('scroll', onScroll)
     document.addEventListener('pointerdown', dismiss)
     return () => {
@@ -236,17 +256,18 @@ const SongCard = ({ song }) => {
       className="chart-body"
       data-difficulty={song.difficulty}
       ref={cardRef}
-      onPointerEnter={e => { if (!showMemo && e.pointerType === 'mouse') setPreview('hover') }}
-      onPointerLeave={e => { if (e.pointerType === 'mouse') setPreview(null) }}
+      onPointerEnter={e => { if (!tapMode && !showMemo && preview !== 'touch' && e.pointerType === 'mouse') setPreview('hover') }}
+      onPointerLeave={e => { if (!tapMode && e.pointerType === 'mouse' && preview !== 'touch') setPreview(null) }}
       onKeyDown={e => { if (e.key === 'Escape') setPreview(null) }}
     >
       {showMemo && <MemoDialog song={song} jacket={getJacketUrl(song)}
         bpm={meta?.bpm} notes={notes} onClose={() => setShowMemo(false)} />}
       <div className="chart-body-image">
         <div className={`chart-jacket ${getDifficultyClass(song.difficulty)} type-${song.type}`}>
-          <button className="memo-open" aria-haspopup="dialog"
-            aria-label={`查看 ${song.title} ${song.difficulty} 数字谱`}
-            onClick={() => { setPreview(null); setShowMemo(true) }} />
+          <button className="memo-open" aria-haspopup={tapMode ? undefined : 'dialog'}
+            aria-expanded={tapMode ? !!preview : undefined}
+            aria-label={`查看 ${song.title} ${song.difficulty} ${tapMode ? '曲绘信息' : '数字谱'}`}
+            onClick={e => handleSongClick(e, true)} />
           {song.version === 2 && <div className="chart-version2"></div>}
           {song.tag === 'GTDR' && <div className="chart-gtdr"></div>}
           {song.tag === 'SDVX' && <div className="chart-sdvx"></div>}
@@ -272,12 +293,15 @@ const SongCard = ({ song }) => {
           />
         </div>
         <button className="chart-title" aria-label={`查看 ${song.title} ${song.difficulty} 信息`}
-          aria-expanded={!!preview} onClick={() => setPreview(preview === 'pinned' ? null : 'pinned')}
-          onBlur={() => setPreview(null)}>{song.title}</button>
+          aria-expanded={!!preview} onClick={e => handleSongClick(e, false)}
+          onBlur={() => setPreview(current => current === 'pinned' ? null : current)}>{song.title}</button>
         {preview && createPortal(
-          <div ref={tipRef} className={radar ? 'chart-tooltip with-radar' : 'chart-tooltip'}>
+          <div ref={tipRef} className={radar ? 'chart-tooltip with-radar' : 'chart-tooltip'}
+            data-interactive={preview === 'touch'}>
             <SongInfo song={song} />
             {radar && <NotesRadar values={radar} />}
+            {preview === 'touch' && <button className="tooltip-memo" aria-haspopup="dialog"
+              onClick={openMemo}>查看数字谱 <span aria-hidden="true">›</span></button>}
           </div>, document.body
         )}
       </div>
@@ -1022,4 +1046,12 @@ function App() {
   )
 }
 
-export default App
+export default function DifficultyTable() {
+  const [tapMode, setTapMode] = useState(tapQuery.matches)
+  useEffect(() => {
+    const update = event => setTapMode(event.matches)
+    tapQuery.addEventListener('change', update)
+    return () => tapQuery.removeEventListener('change', update)
+  }, [])
+  return <TapMode.Provider value={tapMode}><App /></TapMode.Provider>
+}
