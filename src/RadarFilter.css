@@ -1,0 +1,119 @@
+.rf-toggle {
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  min-width:130px;
+  justify-content:center;
+  background:#fff5d9;
+  border:1px solid #edce7e;
+  color:#825708;
+  border-radius:6px;
+  padding:6px 10px;
+  font:inherit;
+  font-size:.85rem;
+  cursor:pointer;
+}
+.rf-toggle[aria-expanded=true], .rf-toggle[data-active=true] { background:#ffe19a; color:#5b3a00; }
+.rf-count {
+  display:grid;
+  place-items:center;
+  width:16px;
+  height:16px;
+  margin-left:-2px;
+  border-radius:50%;
+  background:#774f03;
+  color:white;
+  font:bold 11px Arial,sans-serif;
+}
+.rf-count:empty { display:none; }
+.rf-toggle svg { width:17px; height:17px; }
+.rf-toggle .dropdown-arrow { color: inherit; }
+.rf-panel {
+  position: fixed;
+  z-index: 1100;
+  width: min(326px, 100% - 20px);
+  max-height: calc(100dvh - 20px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: #344363;
+  background: #f2f4ff;
+  border: 1px solid #ced6e8;
+  border-radius: 14px;
+  padding: 6px 12px;
+  outline: none;
+  box-shadow: 0 10px 32px #182b5329, 0 2px 6px #182b5314;
+}
+.rf-heading, .rf-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  padding: 0 4px;
+}
+.rf-heading strong { font-size: 14px; }
+.rf-panel button {
+  display: grid;
+  place-items: center;
+  color: #3566aa;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  min-height: 32px;
+}
+.rf-panel .rf-close { width: 32px; margin-right: -7px; border-radius: 50%; color: #586883; }
+.rf-close:hover { background: #e2e8f8; }
+.rf-footer { border-top: 1px solid #dce2f1; padding-top: 4px; }
+.rf-footer button:disabled { color: #7986a0; cursor: default; }
+.rf-footer button:enabled:hover { text-decoration: underline; }
+.rf-chart {
+  position: relative;
+  width: min(100%, 308px);
+  margin: auto;
+  padding: 14px 0;
+  user-select: none;
+}
+.rf-plot { display: block; width: 100%; touch-action: none; cursor: crosshair; }
+.rf-plot circle { cursor: grab; }
+.rf-plot:active { cursor: grabbing; }
+.rf-tick {
+  fill: #687998;
+  stroke: #f2f4ff;
+  stroke-width: 3px;
+  paint-order: stroke;
+  text-anchor: middle;
+  dominant-baseline: central;
+  font: 600 10px Arial, sans-serif;
+}
+.rf-chart label {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  transform: translate(-50%, -50%);
+  font: 700 11px/1.2 Arial, sans-serif;
+  cursor: text;
+}
+.rf-chart input {
+  appearance: textfield;
+  width: 46px;
+  padding: 1px 0;
+  border: 1px solid #d7dff0;
+  border-radius: 6px;
+  font: 700 16px/1.2 Arial, sans-serif;
+  color: #506384;
+  background: #ffffffc9;
+  text-align: center;
+}
+.rf-chart input::-webkit-inner-spin-button,
+.rf-chart input::-webkit-outer-spin-button { appearance: none; }
+.rf-chart label[data-current=true] input {
+  color: #935300;
+  background: #fff4ce;
+  border-color: #edc361;
+}
+.rf-chart input:hover, .rf-chart input:focus { outline: 1px solid #d98b00; }
+@media (max-width: 360px) {
+  .rf-chart { padding: 18px 0; }
+  .rf-chart label { font-size: 10px; }
+}

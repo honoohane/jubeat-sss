@@ -1,11 +1,10 @@
 import { useId } from 'react'
+import { axes, max } from './radarRanges'
 import './NotesRadar.css'
 
 // BEMANIWiki U'nit TIME・NOTES RADER, 2026-12-15. The wiki calls HAND-TRIP "TRIP".
 // Source: 'https://bemaniwiki.com/?jubeat+U%27nit/TIME%E3%83%BBNOTES+RADER%E3%83%AA%E3%82%B9%E3%83%88'
-const axes = ['NOTES', 'PEAK', 'SLIDE', 'HAND-TRIP', 'HOLD', 'CHORD']
 const labels = [[98,10],[171,44],[171,102],[98,141],[25,102],[25,44]]
-const max = 200
 const size = 49
 
 function point(value, i) {

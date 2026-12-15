@@ -1,9 +1,11 @@
+import RadarFilter from './RadarFilter'
+import { noMinimums, matchesRadar } from './radarRanges'
 import UpdateNotice from './UpdateNotice'
 import NotesRadar from './NotesRadar'
 import radarValues from './data/notesRadar.json'
 import { createPortal } from 'react-dom'
 import MemoDialog from './MemoDialog'
-import { createContext, useContext, useState, useMemo, useRef, useEffect, useLayoutEffect } from 'react'
+import { memo, createContext, useContext, useState, useMemo, useRef, useEffect, useLayoutEffect } from 'react'
 import './App.css'
 import { chartTags } from './data/chartTags'
 import { songMeta } from './data/songMeta'
@@ -201,7 +203,7 @@ function SongInfo({ song }) {
 }
 
 // 渲染单个歌曲卡片
-const SongCard = ({ song }) => {
+const SongCard = memo(function SongCard({ song }) {
   const meta = titleToMeta[song.title]
   const notes = getSongNotes(song.title, song.difficulty)
   const tapMode = useContext(TapMode)
@@ -329,7 +331,7 @@ const SongCard = ({ song }) => {
       </div>
     </div>
   )
-}
+})
 
 function App() {
   // 筛选状态
@@ -341,6 +343,10 @@ function App() {
   const [selectedTypes, setSelectedTypes] = useState(['stamina', 'balanced', 'technique'])
   const [selectedVersions, setSelectedVersions] = useState([...ALL_VERSIONS])
   const [versionDropdownOpen, setVersionDropdownOpen] = useState(false)
+  const radarButton = useRef(null)
+  const [radarOpen, setRadarOpen] = useState(false)
+  const [minimums, setMinimums] = useState(noMinimums)
+  const radarCount = minimums.filter(Boolean).length
   const [searchQuery, setSearchQuery] = useState('')
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 1024)
 
@@ -499,6 +505,7 @@ function App() {
     setSelectedCharts([1, 2])
     setSelectedTypes(['stamina', 'balanced', 'technique'])
     setSelectedVersions([...availableVersions])
+    setMinimums(noMinimums)
     setSearchQuery('')
   }
 
@@ -520,12 +527,13 @@ function App() {
       const officialLv = parseFloat(song.officialLevel) || 0
       const levelMatch = officialLv >= minLv && officialLv <= maxLv
       return regionMatch && levelMatch &&
+        (!radarCount || matchesRadar(radarValues[song.difficulty + ':' + song.title], minimums)) &&
         selectedDifficulties.includes(song.difficulty) &&
         selectedCharts.includes(song.version) &&
         (song.type == null || selectedTypes.includes(song.type)) &&
         selectedVersions.includes(getSongVersion(song.title))
     })
-  }, [selectedRegion, minLevel, maxLevel, selectedDifficulties, selectedCharts, selectedTypes, selectedVersions, searchQuery])
+  }, [selectedRegion, minLevel, maxLevel, selectedDifficulties, selectedCharts, selectedTypes, selectedVersions, searchQuery, minimums, radarCount])
 
   // 国服视图：按 cn 字段偏移等级并重新定位
   const displaySongs = useMemo(() => {
@@ -806,6 +814,17 @@ function App() {
               </div>
             )}
           </div>
+          <button ref={radarButton} className="rf-toggle" aria-haspopup="dialog"
+            aria-expanded={radarOpen} aria-controls={radarOpen ? 'radar-filter' : undefined}
+            data-active={radarCount > 0} onClick={() => setRadarOpen(open => !open)}>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+              <path d="M12 2 21 7v10l-9 5-9-5V7Z"/><path d="m12 5 6 4-2 5-4 5-6-4 3-6Z" fill="currentColor" fillOpacity=".25"/>
+            </svg>
+            雷达筛选<span className="rf-count">{radarCount || null}</span>
+            <span className="dropdown-arrow">{radarOpen ? '▲' : '▼'}</span>
+          </button>
+          {radarOpen && <RadarFilter anchor={radarButton} setOpen={setRadarOpen}
+            minimums={minimums} onChange={setMinimums} count={filteredSongs.length} />}
         </div>
 
         <div className="filter-footer">

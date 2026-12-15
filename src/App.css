@@ -113,6 +113,12 @@
   transition: all 0.2s ease;
 }
 
+@media (max-width: 390px) {
+  .region-bar { gap: 4vw; }
+  .region-radio { gap: 6px; }
+  .region-radio .region-icon { width: 30vw; }
+}
+
 .region-radio input {
   display: none;
 }
