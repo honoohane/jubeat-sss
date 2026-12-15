@@ -1,0 +1,57 @@
+.title-version {
+  background: none;
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 4px 0;
+}
+.title-version span { color: #33689e; }
+.title-version:hover span { text-decoration: underline; }
+
+body:has(.update-notice[open]) { overflow: hidden; }
+.update-notice {
+  width: min(440px, 100% - 28px);
+  max-height: 90dvh;
+  margin: auto;
+  color: #18243b;
+  border: none;
+  border-radius: 18px;
+  box-shadow: 0 18px 70px #08163442;
+  overscroll-behavior: contain;
+}
+.update-notice::backdrop { background: #101b36a1; }
+.update-body { --pad: clamp(16px, 5vw, 24px); text-align: left; }
+.update-body header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  padding: 21px var(--pad) 18px;
+  color: white;
+  background: linear-gradient(112deg, #15203a 30%, #224e79);
+  border-image: linear-gradient(90deg, #55c8ff, #ffe06e, #ff7795) 1;
+  border-bottom: 4px solid;
+}
+.update-body header p { grid-column: 1 / -1; color: #9fdfff; font: bold 11px Arial, sans-serif; letter-spacing: 1px; margin-bottom: 6px; }
+.update-body h2 { font-size: 24px; line-height: 1.3; }
+.update-body time { font: 600 14px Arial, sans-serif; color: #e2f1ff; }
+.update-body ul { padding: 4px var(--pad); }
+.update-body li { display:flex; align-items:flex-start; gap:12px; padding:16px 0; }
+.update-body li + li { border-top:1px solid #e9edf4; }
+.update-body svg { flex:none; width:36px; height:36px; padding:7px; border-radius:10px; color:#986100; background:#fff3d3; }
+.update-body li:nth-child(2) svg { color:#2163bb; background:#e7f2ff; }
+.update-body li:nth-child(3) svg { color:#ba3658; background:#ffeaf0; }
+.update-body h3 { font-size:clamp(14px,3.7vw,16px); line-height:1.45; }
+.update-body li p { margin-top:4px; color:#556278; font-size:13px; line-height:1.6; }
+.update-body form { padding:0 var(--pad) var(--pad); }
+.update-body button {
+  width:100%;
+  min-height:44px;
+  border:0;
+  border-radius:10px;
+  background:#1b365c;
+  color:white;
+  font:600 15px sans-serif;
+  cursor:pointer;
+}
+.update-body button:hover { background:#254c80; }
+.update-body button:focus-visible { outline: 3px solid #6bbef1; outline-offset: 2px; }

@@ -1027,16 +1027,17 @@
   user-select: none;
   filter: drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff);
 }
+.chart-provisional + .chart-shift { bottom: 21px; }
 .chart-shift path {
   fill: none;
   stroke-width: 3.6;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.chart-shift-down path {
+.chart-shift-down {
   stroke: #11B500;
 }
-.chart-shift-up path {
+.chart-shift-up {
   stroke: #FF2F57;
 }
 
@@ -1069,13 +1070,13 @@
   width: 100%;
   border-radius: 0 0 3px 3px;
   word-break: break-word;
-}
 
-button.chart-title {
   display: block;
   border: 0;
   font-family: inherit;
-  cursor: help;
+  cursor: text;
+  -webkit-user-select: text;
+  user-select: text;
 }
 
 .chart-tooltip {
@@ -1237,7 +1238,6 @@ button.chart-title {
   .tooltip-label, .tooltip-version { color: #bcbcc6; }
   .tooltip-version { font-size: 10px; margin: 0; text-align: left; }
   .tooltip-memo { margin-top: 3px; }
-  .chart-title { cursor: pointer; }
 }
 @media (max-width: 360px) {
   .chart-tooltip { padding: 8px; column-gap: 5px; }

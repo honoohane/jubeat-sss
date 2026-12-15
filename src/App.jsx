@@ -1,3 +1,4 @@
+import UpdateNotice from './UpdateNotice'
 import NotesRadar from './NotesRadar'
 import radarValues from './data/notesRadar.json'
 import { createPortal } from 'react-dom'
@@ -193,7 +194,8 @@ function SongInfo({ song }) {
         <span className="tooltip-value">{notes || '-'}</span>
       </div>
       <div className="tooltip-version">{meta?.version || '-'}</div>
-      {song.cnNote && <div className="tooltip-note">{song.cnNote}</div>}
+      {song.note && <div className="tooltip-note">{song.note}</div>}
+      {song.provisional && <div className="tooltip-note">本定数为暂定，上下浮动0.1。</div>}
     </div>
   </>
 }
@@ -214,6 +216,10 @@ const SongCard = ({ song }) => {
     setShowMemo(true)
   }
   function handleSongClick(event, isCover) {
+    if (!isCover && event.detail > 0) {
+      const selection = window.getSelection()
+      if (selection && !selection.isCollapsed && selection.containsNode(event.currentTarget, true)) return
+    }
     if (tapMode || event.nativeEvent.pointerType === 'touch') {
       setPreview(current => current === 'touch' ? null : 'touch')
     } else if (isCover) {
@@ -256,14 +262,16 @@ const SongCard = ({ song }) => {
       className="chart-body"
       data-difficulty={song.difficulty}
       ref={cardRef}
-      onPointerEnter={e => { if (!tapMode && !showMemo && preview !== 'touch' && e.pointerType === 'mouse') setPreview('hover') }}
-      onPointerLeave={e => { if (!tapMode && e.pointerType === 'mouse' && preview !== 'touch') setPreview(null) }}
       onKeyDown={e => { if (e.key === 'Escape') setPreview(null) }}
     >
       {showMemo && <MemoDialog song={song} jacket={getJacketUrl(song)}
         bpm={meta?.bpm} notes={notes} onClose={() => setShowMemo(false)} />}
       <div className="chart-body-image">
-        <div className={`chart-jacket ${getDifficultyClass(song.difficulty)} type-${song.type}`}>
+        <div
+          className={`chart-jacket ${getDifficultyClass(song.difficulty)} type-${song.type}`}
+          onPointerEnter={e => { if (!tapMode && !showMemo && preview !== 'touch' && e.pointerType === 'mouse') setPreview('hover') }}
+          onPointerLeave={e => { if (!tapMode && e.pointerType === 'mouse' && preview !== 'touch') setPreview(null) }}
+        >
           <button className="memo-open" aria-haspopup={tapMode ? undefined : 'dialog'}
             aria-expanded={tapMode ? !!preview : undefined}
             aria-label={`查看 ${song.title} ${song.difficulty} ${tapMode ? '曲绘信息' : '数字谱'}`}
@@ -272,10 +280,18 @@ const SongCard = ({ song }) => {
           {song.tag === 'GTDR' && <div className="chart-gtdr"></div>}
           {song.tag === 'SDVX' && <div className="chart-sdvx"></div>}
           {song.region === 'cn_only' && <div className="chart-cn">CN</div>}
-          {song.cnDelta ? (
-            <div className={`chart-shift ${song.cnDelta < 0 ? 'chart-shift-down' : 'chart-shift-up'}`}>
+          {song.provisional && (
+            <div className="chart-shift chart-provisional">
+              <svg width="18" height="18" viewBox="0 0 24 24" role="img" aria-label="国服定数暂未确定">
+                <path className="chart-shift-up" d="M2 8L7 3L12 8M7 4V19" />
+                <path className="chart-shift-down" d="M12 16L17 21L22 16M17 20V5" />
+              </svg>
+            </div>
+          )}
+          {song.levelDelta ? (
+            <div className={`chart-shift ${song.levelDelta < 0 ? 'chart-shift-down' : 'chart-shift-up'}`}>
               <svg width="18" height="18" viewBox="0 0 24 24">
-                <path d={song.cnDelta < 0 ? 'M5 4l7 7 7-7M5 12l7 7 7-7' : 'M5 20l7-7 7 7M5 12l7-7 7 7'} />
+                <path d={song.levelDelta < 0 ? 'M5 4l7 7 7-7M5 12l7 7 7-7' : 'M5 20l7-7 7 7M5 12l7-7 7 7'} />
               </svg>
             </div>
           ) : null}
@@ -292,9 +308,15 @@ const SongCard = ({ song }) => {
             }}
           />
         </div>
-        <button className="chart-title" aria-label={`查看 ${song.title} ${song.difficulty} 信息`}
+        <span className="chart-title" role="button" tabIndex={0} aria-label={`查看 ${song.title} ${song.difficulty} 信息`}
           aria-expanded={!!preview} onClick={e => handleSongClick(e, false)}
-          onBlur={() => setPreview(current => current === 'pinned' ? null : current)}>{song.title}</button>
+          onKeyDown={e => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault()
+              if (!e.repeat) handleSongClick(e, false)
+            }
+          }}
+          onBlur={() => setPreview(current => current === 'pinned' ? null : current)}>{song.title}</span>
         {preview && createPortal(
           <div ref={tipRef} className={radar ? 'chart-tooltip with-radar' : 'chart-tooltip'}
             data-interactive={preview === 'touch'}>
@@ -511,7 +533,7 @@ function App() {
     const result = filteredSongs.filter(s => !getCnDelta(s))
     filteredSongs.filter(s => getCnDelta(s)).forEach(s => {
       const delta = getCnDelta(s)
-      const moved = { ...s, customLevel: shiftLevel(s.customLevel, delta), cnDelta: delta, cnNote: s.cn?.note }
+      const moved = { ...s, customLevel: shiftLevel(s.customLevel, delta), levelDelta: delta, note: s.cn?.note ?? s.note }
       const sameGroup = c => c.customLevel === moved.customLevel && c.isKojinsa === moved.isKojinsa
       let at = -1
       if (typeof s.cn === 'object' && s.cn.after != null) {
@@ -534,7 +556,7 @@ function App() {
       }
       result.splice(at, 0, moved)
     })
-    return result
+    return result.map(song => song.cn?.provisional ? { ...song, provisional: true } : song)
   }, [filteredSongs, selectedRegion])
 
   // 按 customLevel 分组，区分普通/个人差
@@ -591,7 +613,7 @@ function App() {
         <div className="container-header">
           <img src="/icon.png" alt="JUBEAT" className="title-icon" />
           <div className="title-text">LV.10 SSS难易度表</div>
-          <div className="title-version">ver. 20261215</div>
+          <UpdateNotice />
         </div>
         <div className="region-bar">
           <label className={`region-radio ${selectedRegion === 'JP' ? 'checked' : ''}`}>

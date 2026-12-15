@@ -1,0 +1,68 @@
+import { useEffect, useRef } from 'react'
+import './UpdateNotice.css'
+
+const date = '2026-12-15'
+const version = date.replaceAll('-', '')
+const seenKey = 'jubeat.lv10.update.' + version
+
+const updates = [
+  {
+    title: "新增 jubeat U'nit 官方谱面雷达",
+    detail: '在歌曲信息卡中查看六项谱面数值。',
+    icon: <><path d="M12 2 21 7v10l-9 5-9-5V7Z"/><path d="m12 5 6 4-2 5-4 5-6-4 3-6Z" fill="currentColor" fillOpacity=".25"/></>
+  },
+  {
+    title: '点击查看数字谱',
+    detail: '电脑上点击封面，手机上点封面或曲名，再选「查看数字谱」。',
+    icon: <>{Array.from({ length: 16 }, (_, i) => <rect key={i} x={2.5+i%4*5} y={2.5+Math.floor(i/4)*5}
+      width="3.5" height="3.5" rx=".7" stroke="none" fill="currentColor" opacity={[2,5,6,8,11,13].includes(i) ? 1 : .25}/>)}</>
+  },
+  {
+    title: `音乐魔方曲库更新至 ${version} 版本`,
+    detail: '新增 Sephirot、Our Faith、STERLING SILVER 和 AI。',
+    icon: <><path d="M10 17V5l11-2v12M10 9l11-2"/><ellipse cx="6.5" cy="18" rx="3.5" ry="3"/><ellipse cx="17.5" cy="16" rx="3.5" ry="3"/></>
+  }
+]
+
+export default function UpdateNotice() {
+  const dialog = useRef(null)
+
+  useEffect(() => {
+    const el = dialog.current
+    if (el.open) return
+    for (const storage of ['localStorage', 'sessionStorage']) {
+      try {
+        if (window[storage].getItem(seenKey)) return
+        window[storage].setItem(seenKey, '1')
+        break
+      } catch {
+        // Fall back to session storage if persistent storage is blocked.
+      }
+    }
+    el.showModal()
+  }, [])
+
+  return <>
+    <button className="title-version" aria-haspopup="dialog" onClick={() => dialog.current.showModal()}>
+      ver. {version}　<span>更新一览 ›</span>
+    </button>
+    <dialog className="update-notice" ref={dialog} aria-labelledby="update-heading"
+      onClick={e => { if (e.target === dialog.current) dialog.current.close() }}>
+      <div className="update-body">
+        <header>
+          <p>JUBEAT　/　LV.10 SSS</p>
+          <h2 id="update-heading">更新一览</h2>
+          <time dateTime={date}>{date.replaceAll('-', '.')}</time>
+        </header>
+        <ul>
+          {updates.map(({ title, detail, icon }) => <li key={title}>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{icon}</svg>
+            <div><h3>{title}</h3><p>{detail}</p></div>
+          </li>)}
+        </ul>
+        <form method="dialog"><button>我知道了</button></form>
+      </div>
+    </dialog>
+  </>
+}

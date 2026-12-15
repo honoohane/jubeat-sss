@@ -453,6 +453,7 @@ export const titleToId = {
   "R.P.G.～Rockin' Playing Game": "30000114",
   "RAISE YOUR HEADS UP": "90000100",
   "RE!NCARN4T10N": "cn0005",
+  "REBEL": "cn0026",
   "RED ZONE": "50000149",
   "RHYZING BEAT": "70000005",
   "ROCK THE PARTY": "11000151",
