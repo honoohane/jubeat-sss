@@ -1,4 +1,8 @@
-import { useState, useMemo, useRef, useEffect } from 'react'
+import NotesRadar from './NotesRadar'
+import radarValues from './data/notesRadar.json'
+import { createPortal } from 'react-dom'
+import MemoDialog from './MemoDialog'
+import { useState, useMemo, useRef, useEffect, useLayoutEffect } from 'react'
 import './App.css'
 import { chartTags } from './data/chartTags'
 import { songMeta } from './data/songMeta'
@@ -159,58 +163,90 @@ const shiftLevel = (level, delta) => {
   return ALL_LEVELS.includes(shifted) ? shifted : level
 }
 
+function SongInfo({ song }) {
+  const meta = titleToMeta[song.title]
+  const notes = getSongNotes(song.title, song.difficulty)
+  return <>
+    <div className="tooltip-jacket">
+      <img src={getJacketUrl(song)} alt={song.title} />
+    </div>
+    <div className="tooltip-info">
+      <div className="tooltip-title">{song.title}</div>
+      <div className="tooltip-artist">{meta?.artist || 'Unknown'}</div>
+      <div className="tooltip-row">
+        <span className="tooltip-label">BPM</span>
+        <span className="tooltip-value">{meta?.bpm || '-'}</span>
+      </div>
+      <div className="tooltip-row">
+        <span className={`tooltip-diff tooltip-diff-${song.difficulty.toLowerCase()}`}>
+          {song.difficulty}
+        </span>
+        <span className="tooltip-value">{song.officialLevel}</span>
+      </div>
+      <div className="tooltip-row">
+        <span className="tooltip-label">NOTES</span>
+        <span className="tooltip-value">{notes || '-'}</span>
+      </div>
+      <div className="tooltip-version">{meta?.version || '-'}</div>
+      {song.cnNote && <div className="tooltip-note">{song.cnNote}</div>}
+    </div>
+  </>
+}
+
 // 渲染单个歌曲卡片
 const SongCard = ({ song }) => {
   const meta = titleToMeta[song.title]
   const notes = getSongNotes(song.title, song.difficulty)
-  const [tooltipPos, setTooltipPos] = useState(null)
+  const [preview, setPreview] = useState(null)
+  const [showMemo, setShowMemo] = useState(false)
   const cardRef = useRef(null)
-  
-  const handleMouseEnter = () => {
-    if (!cardRef.current) return
-    const rect = cardRef.current.getBoundingClientRect()
-    const tooltipHeight = 200
-    
-    // 手机端固定260px，电脑端根据内容估算
-    const isMobileView = window.innerWidth <= 1024
-    let estimatedWidth
-    if (isMobileView) {
-      estimatedWidth = 260
-    } else {
-      const artistLength = meta?.artist?.length || 0
-      const maxTextLength = Math.max(song.title.length, artistLength)
-      estimatedWidth = Math.max(260, maxTextLength * 10 + 180)
+  const tipRef = useRef(null)
+  const radar = radarValues[song.difficulty + ':' + song.title]
+
+  useLayoutEffect(() => {
+    if (!preview) return
+    const tip = tipRef.current
+    function position() {
+      const card = cardRef.current.getBoundingClientRect()
+      const center = card.left + card.width / 2
+      const left = Math.max(8, Math.min(center - tip.offsetWidth / 2, document.documentElement.clientWidth - tip.offsetWidth - 8))
+      const above = card.top >= tip.offsetHeight + 18 || card.top > window.innerHeight - card.bottom
+      const top = above ? card.top - tip.offsetHeight - 10 : card.bottom + 10
+      tip.dataset.side = above ? 'top' : 'bottom'
+      tip.style.left = left + 'px'
+      tip.style.top = Math.max(4, Math.min(top, window.innerHeight - tip.offsetHeight - 4)) + 'px'
+      tip.style.setProperty('--arrow', (center - left) + 'px')
     }
-    
-    // 垂直方向：如果上方空间不够，显示在下方
-    const vertical = rect.top < tooltipHeight + 20 ? 'bottom' : 'top'
-    
-    // 水平方向：默认居中
-    const cardCenterX = rect.left + rect.width / 2
-    let horizontal = 'center'
-    
-    // 如果居中会超出右边 → 箭头偏右，card向左
-    if (cardCenterX + estimatedWidth / 2 > window.innerWidth - 10) {
-      horizontal = 'right'
+    function dismiss(event) {
+      if (!cardRef.current?.contains(event.target)) setPreview(null)
     }
-    // 如果居中会超出左边 → 箭头偏左，card向右
-    else if (cardCenterX - estimatedWidth / 2 < 10) {
-      horizontal = 'left'
+    position()
+    window.addEventListener('resize', position)
+    const onScroll = preview === 'pinned' ? () => setPreview(null) : position
+    window.addEventListener('scroll', onScroll)
+    document.addEventListener('pointerdown', dismiss)
+    return () => {
+      window.removeEventListener('resize', position)
+      window.removeEventListener('scroll', onScroll)
+      document.removeEventListener('pointerdown', dismiss)
     }
-    
-    setTooltipPos({ vertical, horizontal })
-  }
-  
+  }, [preview])
   return (
     <div 
       className="chart-body"
       data-difficulty={song.difficulty}
       ref={cardRef}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={() => setTooltipPos(null)}
+      onPointerEnter={e => { if (!showMemo && e.pointerType === 'mouse') setPreview('hover') }}
+      onPointerLeave={e => { if (e.pointerType === 'mouse') setPreview(null) }}
+      onKeyDown={e => { if (e.key === 'Escape') setPreview(null) }}
     >
+      {showMemo && <MemoDialog song={song} jacket={getJacketUrl(song)}
+        bpm={meta?.bpm} notes={notes} onClose={() => setShowMemo(false)} />}
       <div className="chart-body-image">
         <div className={`chart-jacket ${getDifficultyClass(song.difficulty)} type-${song.type}`}>
+          <button className="memo-open" aria-haspopup="dialog"
+            aria-label={`查看 ${song.title} ${song.difficulty} 数字谱`}
+            onClick={() => { setPreview(null); setShowMemo(true) }} />
           {song.version === 2 && <div className="chart-version2"></div>}
           {song.tag === 'GTDR' && <div className="chart-gtdr"></div>}
           {song.tag === 'SDVX' && <div className="chart-sdvx"></div>}
@@ -235,36 +271,15 @@ const SongCard = ({ song }) => {
             }}
           />
         </div>
-        <div className="chart-title">{song.title}</div>
-        
-        {/* Hover Tooltip */}
-        <div 
-          className={tooltipPos ? `chart-tooltip is-positioned tooltip-${tooltipPos.vertical} tooltip-${tooltipPos.horizontal}` : 'chart-tooltip'}
-        >
-          <div className="tooltip-jacket">
-            <img src={getJacketUrl(song)} alt={song.title} />
-          </div>
-          <div className="tooltip-info">
-            <div className="tooltip-title">{song.title}</div>
-            <div className="tooltip-artist">{meta?.artist || 'Unknown'}</div>
-            <div className="tooltip-row">
-              <span className="tooltip-label">BPM</span>
-              <span className="tooltip-value">{meta?.bpm || '-'}</span>
-            </div>
-            <div className="tooltip-row">
-              <span className={`tooltip-diff tooltip-diff-${song.difficulty.toLowerCase()}`}>
-                {song.difficulty}
-              </span>
-              <span className="tooltip-value">{song.officialLevel}</span>
-            </div>
-            <div className="tooltip-row">
-              <span className="tooltip-label">NOTES</span>
-              <span className="tooltip-value">{notes || '-'}</span>
-            </div>
-            <div className="tooltip-version">{meta?.version || '-'}</div>
-            {song.cnNote && <div className="tooltip-note">{song.cnNote}</div>}
-          </div>
-        </div>
+        <button className="chart-title" aria-label={`查看 ${song.title} ${song.difficulty} 信息`}
+          aria-expanded={!!preview} onClick={() => setPreview(preview === 'pinned' ? null : 'pinned')}
+          onBlur={() => setPreview(null)}>{song.title}</button>
+        {preview && createPortal(
+          <div ref={tipRef} className={radar ? 'chart-tooltip with-radar' : 'chart-tooltip'}>
+            <SongInfo song={song} />
+            {radar && <NotesRadar values={radar} />}
+          </div>, document.body
+        )}
       </div>
     </div>
   )
@@ -552,7 +567,7 @@ function App() {
         <div className="container-header">
           <img src="/icon.png" alt="JUBEAT" className="title-icon" />
           <div className="title-text">LV.10 SSS难易度表</div>
-          <div className="title-version">ver. 20261120</div>
+          <div className="title-version">ver. 20261215</div>
         </div>
         <div className="region-bar">
           <label className={`region-radio ${selectedRegion === 'JP' ? 'checked' : ''}`}>

@@ -1,0 +1,12 @@
+.radar-card {
+  display: block;
+  width: 196px;
+  place-self: center;
+  font: 600 10px Arial, sans-serif;
+  fill: #d5d5dc;
+}
+.radar-card tspan {
+  font-size: 12px;
+  font-weight: 700;
+  fill: #ffda86;
+}

@@ -1071,124 +1071,49 @@
   word-break: break-word;
 }
 
-/* Chart Tooltip (hover) */
+button.chart-title {
+  display: block;
+  border: 0;
+  font-family: inherit;
+  cursor: help;
+}
+
 .chart-tooltip {
-  display: none;
-  position: absolute;
-  background: rgba(30, 30, 35, 0.95);
-  border-radius: 8px;
+  position: fixed;
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  gap: 12px;
+  width: min(320px, calc(100vw - 32px));
   padding: 12px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  background: #1e1e23fa;
+  box-shadow: 0 6px 24px #0005;
+  color: white;
+  border-radius: 10px;
   z-index: 1000;
-  min-width: 260px;
   pointer-events: none;
   line-height: 1.4;
 }
-
-/* 垂直方向：上方（默认） */
-.chart-tooltip.tooltip-top {
-  bottom: calc(100% + 10px);
-  top: auto;
+.chart-tooltip.with-radar {
+  width: min(510px, calc(100vw - 32px));
+  grid-template-columns: 80px minmax(0, 1fr) 196px;
 }
-
-/* 垂直方向：下方 */
-.chart-tooltip.tooltip-bottom {
-  top: calc(100% + 10px);
-  bottom: auto;
-}
-
-/* 水平方向：居中（默认） */
-.chart-tooltip.tooltip-center {
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-/* 水平方向：靠左（tooltip 向右展开） */
-.chart-tooltip.tooltip-left {
-  left: 0;
-  transform: none;
-}
-
-/* 水平方向：靠右（tooltip 向左展开） */
-.chart-tooltip.tooltip-right {
-  right: 0;
-  left: auto;
-  transform: none;
-}
-
-/* 箭头 - 上方居中 */
-.chart-tooltip.tooltip-top.tooltip-center::after {
+.chart-tooltip::after {
   content: '';
   position: absolute;
-  top: 100%;
-  left: 50%;
+  left: var(--arrow);
   transform: translateX(-50%);
   border: 8px solid transparent;
-  border-top-color: rgba(30, 30, 35, 0.95);
 }
+.chart-tooltip[data-side=top]::after { top: 100%; border-top-color: #1e1e23fa; }
+.chart-tooltip[data-side=bottom]::after { bottom: 100%; border-bottom-color: #1e1e23fa; }
 
-/* 箭头 - 上方靠左 */
-.chart-tooltip.tooltip-top.tooltip-left::after {
-  content: '';
-  position: absolute;
-  top: 100%;
-  left: 30px;
-  border: 8px solid transparent;
-  border-top-color: rgba(30, 30, 35, 0.95);
+@media (max-width: 510px) {
+  .chart-tooltip.with-radar {
+    width: min(370px, calc(100vw - 24px));
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+  .chart-tooltip .radar-card { grid-column: 1 / -1; }
 }
-
-/* 箭头 - 上方靠右 */
-.chart-tooltip.tooltip-top.tooltip-right::after {
-  content: '';
-  position: absolute;
-  top: 100%;
-  right: 30px;
-  left: auto;
-  border: 8px solid transparent;
-  border-top-color: rgba(30, 30, 35, 0.95);
-}
-
-/* 箭头 - 下方居中 */
-.chart-tooltip.tooltip-bottom.tooltip-center::after {
-  content: '';
-  position: absolute;
-  bottom: 100%;
-  top: auto;
-  left: 50%;
-  transform: translateX(-50%);
-  border: 8px solid transparent;
-  border-bottom-color: rgba(30, 30, 35, 0.95);
-}
-
-/* 箭头 - 下方靠左 */
-.chart-tooltip.tooltip-bottom.tooltip-left::after {
-  content: '';
-  position: absolute;
-  bottom: 100%;
-  top: auto;
-  left: 30px;
-  border: 8px solid transparent;
-  border-bottom-color: rgba(30, 30, 35, 0.95);
-}
-
-/* 箭头 - 下方靠右 */
-.chart-tooltip.tooltip-bottom.tooltip-right::after {
-  content: '';
-  position: absolute;
-  bottom: 100%;
-  top: auto;
-  right: 30px;
-  left: auto;
-  border: 8px solid transparent;
-  border-bottom-color: rgba(30, 30, 35, 0.95);
-}
-
-/* 位置算好后才显示，避免手机端先居中再跳位 */
-.chart-body-image:hover .chart-tooltip.is-positioned {
-  display: flex;
-  gap: 12px;
-}
-
 .tooltip-jacket {
   flex-shrink: 0;
   width: 80px;
@@ -1217,14 +1142,14 @@
   font-weight: bold;
   color: #fff;
   line-height: 1.2;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .tooltip-artist {
   font-size: 0.75rem;
   color: #aaa;
   margin-bottom: 4px;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .tooltip-row {
@@ -1366,20 +1291,6 @@
   
   .site-footer {
     font-size: 0.55rem;
-  }
-}
-
-/* 手机端 tooltip 固定宽度260px，允许换行 */
-@media (max-width: 1024px) {
-  .chart-tooltip {
-    width: 260px;
-    min-width: unset;
-  }
-  
-  .tooltip-title,
-  .tooltip-artist {
-    white-space: normal;
-    word-break: break-word;
   }
 }
 

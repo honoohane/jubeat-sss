@@ -1,0 +1,199 @@
+.memo-open {
+  position: absolute;
+  inset: 0;
+  z-index: 11;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.memo-open:focus-visible { outline: 3px solid cyan; outline-offset: -3px; }
+body:has(.memo[open]) { overflow: hidden; }
+.memo {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  width: min(680px, 95vw);
+  max-width: none;
+  max-height: none;
+  text-align: left;
+  color: #172644;
+  font: 14px/1.45 'Noto Sans JP', sans-serif;
+  white-space: normal;
+  box-shadow: 0 24px 90px #07122f55;
+}
+.memo::backdrop { background: #101830a8; backdrop-filter: blur(4px); }
+.memo-shell { display: flex; flex-direction: column; max-height: 90dvh; }
+.memo header, .memo footer, .memo-tools, .memo-stats {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.memo header { padding: 16px 22px; background: #172644; color: white; }
+.memo header img { width: 62px; height: 62px; border-radius: 8px; }
+.memo header h2 { font-size: 19px; line-height: 1.25; overflow-wrap: anywhere; }
+.memo-stats { color: #c4d3ed; font-size: 12px; font-weight: 600; flex-wrap: wrap; margin-top: 7px; }
+.memo-stats strong { padding: 2px 7px; border-radius: 5px; }
+.memo button, .memo select {
+  border: 1px solid #d6dfef;
+  background: #fff;
+  color: #284477;
+  font: inherit;
+  font-size: 13px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.memo button:hover, .memo select:hover { background: #e9efff; }
+.memo button.memo-close {
+  margin-left: auto;
+  flex: 0 0 36px;
+  height: 36px;
+  padding: 0;
+  background: #ffffff17;
+  color: white;
+  border: none;
+  font: 26px/1 sans-serif;
+  border-radius: 50%;
+}
+.memo button.memo-close:hover { background: #ffffff38; }
+.memo-tools { padding: 10px 20px; }
+.memo-tools b { margin-right: auto; }
+.memo-scroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 14px;
+  background: #edf1f9;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  min-height: 0;
+}
+.memo-bar {
+  background: white;
+  border-radius: 10px;
+  border: 1px solid #dde5f2;
+  padding: 12px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 112px;
+}
+.memo-bar h3 { color: #4365ab; font: bold 13px/24px monospace; }
+.memo-bar > div { display: flex; flex-wrap: wrap; gap: 12px; min-width: 0; }
+.memo-panel { max-width: 100%; }
+.memo-line { display: flex; align-items: center; gap: 9px; min-height: 27px; }
+.memo-grid { display: grid; grid-template-columns: repeat(4, 25px); gap: 2px; }
+.memo-grid > * {
+  display: grid;
+  place-items: center;
+  background: #eff3fa;
+  border-radius: 4px;
+  height: 25px;
+  color: #324777;
+  font: bold 17px/1 sans-serif;
+}
+.memo-grid b { color: white; background: #305cc6; font: bold 15px/1 Arial, sans-serif; }
+.memo-grid b.memo-chord { background: #c44c08; }
+.memo-beat, .memo-literal {
+  color: #233d71;
+  font: 17px/1.4 'MS Gothic', monospace;
+  overflow-wrap: anywhere;
+}
+.memo-literal { white-space: pre-wrap; }
+.memo-scroll.is-raw { display: block; }
+.memo pre { font: 18px/1.45 'MS Gothic', monospace; width: fit-content; margin: auto; }
+.memo footer { padding: 10px 20px; justify-content: space-between; color: #5c6b86; font-size: 12px; }
+.memo a { color: #325596; text-decoration: none; }
+.memo-empty { padding: 52px 14px; display: grid; place-items: center; gap: 10px; color: #62718c; }
+.memo-empty b { color: #233d71; font-size: 18px; }
+.memo:has(.memo-empty) { width: min(480px, 95vw); }
+@media (max-width: 780px) {
+  .memo-scroll { padding: 8px; }
+  .memo header, .memo footer, .memo-tools { padding: 10px 12px; gap: 8px; }
+  .memo header img { width: 44px; height: 44px; }
+  .memo header h2 { font-size: 15px; }
+  .memo-stats { font-size: 10px; gap: 5px; }
+  .memo-bar { padding: 9px; gap: 6px; }
+  .memo footer { font-size: 10px; }
+}
+
+.memo [data-group] { cursor: pointer; }
+.memo-grid b.memo-highlight {
+  position: relative;
+  box-shadow: inset 0 0 0 2px #ffe348, 0 0 0 1px #ca9300;
+}
+.memo-beat .memo-highlight {
+  background: #ffea70;
+  color: #172644;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px #ebbb13;
+}
+
+.memo [data-group] {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (max-width: 480px) {
+  .memo-grid { grid-template-columns: repeat(4, 32px); }
+  .memo-grid > * { height: 32px; }
+  .memo-grid b { font-size: 17px; }
+  .memo-line { min-height: 34px; }
+}
+
+.memo-annotation {
+  margin-top: 6px;
+  padding: 3px 8px;
+  border-left: 3px solid #91a8d6;
+  background: #f2f5fc;
+  color: #455a80;
+  font: 12px/1.5 sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.memo-grid b.memo-hold-end { background: #803bbf; }
+.memo-hold-key { color: #7332a9; font-size: 12px; white-space: nowrap; }
+.memo-hold-key::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 4px;
+  border-radius: 2px;
+  background: #803bbf;
+}
+@media (max-width: 420px) {
+  .memo-tools { flex-wrap: wrap; }
+  .memo-tools button, .memo-tools select { padding-inline: 5px; }
+  .memo-hold-key { font-size: 11px; }
+}
+
+.memo-grid .memo-sustain {
+  color: #7332a9;
+  border: 1.5px dashed #9256c1;
+  background: repeating-linear-gradient(135deg, #f7f1fd 0 4px, #e9dafa 4px 6px);
+  font: bold 15px/1 Arial, sans-serif;
+}
+
+.memo-source-note {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+  background: #fff6dc;
+  color: #704912;
+  font-size: 12px;
+}
+.memo-source-note a { white-space: nowrap; }
+
+/* Cosmos memo 3258: mirror the source's pink highlights by physical cell. */
+.memo-grid b.memo-pink, .memo-pink-label {
+  background: #c71453;
+  color: white;
+}
+.memo-grid span.memo-pink { color: #c71453; background: #fff0f5; }
+.memo-grid b.memo-pink.memo-hold-end { border-bottom: 4px solid #803bbf; }
+.memo-pink-label { display: inline-block; margin-right: 6px; padding: 1px 5px; border-radius: 4px; }
+.memo-source-note:has(.memo-pink-label) { background: #fff2f6; color: #673448; }
