@@ -2,7 +2,7 @@
 
 基于 React + Vite 的 Jubeat 10级谱面 SSS 难度表。
 
-**在线访问**: https://jubeat-difficultiestable.vercel.app/
+**在线访问**: https://honoohane.github.io/jubeat-sss/
 
 ## 本地运行
 

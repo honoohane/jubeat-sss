@@ -84,9 +84,9 @@ const getJacketUrl = (song) => {
   const title = song.jacketTitle || song.title
   const jacketId = findJacketId(title)
   if (jacketId) {
-    return `/jackets/${jacketId}.webp`
+    return `${import.meta.env.BASE_URL}jackets/${jacketId}.webp`
   }
-  return '/jackets/placeholder.webp'
+  return `${import.meta.env.BASE_URL}jackets/placeholder.webp`
 }
 
 // 构建 title -> version 映射
@@ -624,7 +624,7 @@ function App() {
       {/* Header Row: 标题 + 区域选择器 */}
       <div className="header-row">
         <div className="container-header">
-          <img src="/icon.png" alt="JUBEAT" className="title-icon" />
+          <img src={import.meta.env.BASE_URL + 'icon.png'} alt="JUBEAT" className="title-icon" />
           <div className="title-text">LV.10 SSS难易度表</div>
           <UpdateNotice />
         </div>
@@ -637,7 +637,7 @@ function App() {
               onChange={() => setSelectedRegion('JP')}
             />
             <span className="radio-circle"></span>
-            <img src="/icon-jp.png" alt="官机" className="region-icon" />
+            <img src={import.meta.env.BASE_URL + 'icon-jp.png'} alt="官机" className="region-icon" />
           </label>
           <label className={`region-radio ${selectedRegion === 'CN' ? 'checked' : ''}`}>
             <input
@@ -647,7 +647,7 @@ function App() {
               onChange={() => setSelectedRegion('CN')}
             />
             <span className="radio-circle"></span>
-            <img src="/icon-cn.png" alt="国行" className="region-icon" />
+            <img src={import.meta.env.BASE_URL + 'icon-cn.png'} alt="国行" className="region-icon" />
           </label>
         </div>
       </div>
@@ -1094,7 +1094,7 @@ function App() {
         <div className="footer-line">制表：Baozale、Honoohane　　开发：Honoohane</div>
         <div className="footer-line">鸣谢：cirno919、TDBZ1686、MA马术、xipigu、shiryuru、Zero_wind、ugui、dj_baka、PomeloY、sakuya、fanzhen0019、方丈FangZhang、Niconi等群友</div>
         <div className="footer-link">
-          <a href="https://github.com/honoohane/jubeat-difficultiestable" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/honoohane/jubeat-sss" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </footer>
     </div>
