@@ -1,7 +1,7 @@
 import RandomSongs from './RandomSongs'
 import RadarFilter from './RadarFilter'
 import { noMinimums, matchesRadar } from './radarRanges'
-import UpdateNotice from './UpdateNotice'
+import UpdateNotice, { MigrationNotice } from './UpdateNotice'
 import NotesRadar from './NotesRadar'
 import radarValues from './data/notesRadar.json'
 import { createPortal } from 'react-dom'
@@ -621,6 +621,7 @@ function App() {
 
   return (
     <div className="container">
+      <MigrationNotice banner />
       {/* Header Row: 标题 + 区域选择器 */}
       <div className="header-row">
         <div className="container-header">

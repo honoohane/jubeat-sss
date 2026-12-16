@@ -1,9 +1,18 @@
 import { useEffect, useRef } from 'react'
 import './UpdateNotice.css'
 
-const date = '2026-12-15'
+const date = '2026-12-17'
 const version = date.replaceAll('-', '')
 const seenKey = 'jubeat.lv10.update.' + version
+const siteUrl = 'https://honoohane.github.io/jubeat-sss/'
+
+export function MigrationNotice({ banner = false }) {
+  return <aside className={banner ? 'migration-banner' : 'migration-card'}>
+    <strong>难易度表新网址</strong>
+    <p>群友反映旧网址在国内被墙了，得开 VPN 才能访问。以后统一迁徙到以下新地址：</p>
+    <a href={siteUrl}>{siteUrl}</a>
+  </aside>
+}
 
 const updates = [
   {
@@ -23,7 +32,7 @@ const updates = [
     icon: <path d="M3 5h2c6 0 8 14 14 14h2m-3-3 3 3-3 3M3 19h2c2 0 3-1 5-4m4-6c2-3 3-4 5-4h2m-3-3 3 3-3 3"/>
   },
   {
-    title: `音乐魔方曲库更新至 ${version} 版本`,
+    title: '音乐魔方曲库更新至 20261215 版本',
     detail: '新增 Sephirot、Our Faith、STERLING SILVER 和 AI。',
     icon: <><path d="M10 17V5l11-2v12M10 9l11-2"/><ellipse cx="6.5" cy="18" rx="3.5" ry="3"/><ellipse cx="17.5" cy="16" rx="3.5" ry="3"/></>
   }
@@ -59,6 +68,8 @@ export default function UpdateNotice() {
           <h2 id="update-heading">更新一览</h2>
           <time dateTime={date}>{date.replaceAll('-', '.')}</time>
         </header>
+        <MigrationNotice />
+        <time className="previous-update" dateTime="2026-12-15">2026.12.15</time>
         <ul>
           {updates.map(({ title, detail, icon }) => <li key={title}>
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
